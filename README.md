@@ -4,6 +4,8 @@ This document provides a critical analysis of using GitHub OAuth 2.0 for our new
 
 ---
 
+#### Written Reflection
+
 **1. CSRF and the state Parameter: In your own words, explain how an attacker could perform a Cross-Site Request Forgery (CSRF) attack on an OAuth flow. How does using the state parameter, as recommended, prevent this specific attack?**
 
 **CSRF and the state Parameter:** A Cross-Site Request Forgery (CSRF) attack on an OAuth flow occurs when an attacker tricks a victim into using their browser to consume an authorization code that the attacker initiated. This means the browser consuming the authorization code is different from the one that started the flow. The attacker's objective is to coerce the victim to consume their Authorization Code, which results in the victim connecting with the attacker's authorization context—for example, the victim might inadvertently log into the attacker's account or link their legitimate account to the attacker's profile within the application.
@@ -23,3 +25,9 @@ An attacker would craft a malicious redirect_uri pointing to example.com but lev
 **User Experience vs. Security:** A primary trade-off a development team must consider when implementing OAuth, particularly for third-party login options like "Login with Google," is balancing simplified user login with the inherent complexity and potential for misconfigurations that can create security holes. While OAuth significantly simplifies user login by allowing users to leverage existing accounts, greatly improving the user experience, this convenience comes at the cost of introducing a complex protocol that requires developers to have a deep understanding of its inner workings to avoid vulnerabilities.
 
 **My own thoughts:** This translates into a critical trade-off where the desire for user convenience directly increases the application's responsibility to meticulously implement and secure the protocol. For example, if a development team misconfigures the system by relying on mutable user properties like email for identification instead of immutable ones, it could lead to account takeovers through Mutable Claims Attacks. Similarly, if an application fails to properly verify an Access Token's Client ID, it could enable a Client Confusion Attack, allowing an attacker to take over a victim's account. Thus, while OAuth offers enhanced user experience and streamlines access, it necessitates rigorous security practices, careful validation, and continuous awareness of evolving threats to genuinely protect user data, representing a significant ongoing development and maintenance burden.
+
+---
+
+#### References
+
+- [common oauth vulnerabilities](https://blog.doyensec.com/2025/01/30/oauth-common-vulnerabilities.html)
